@@ -387,13 +387,16 @@ class Overlay(QWidget):
                     p.drawRect(self._annot_bounds(self.annots[idx]))
                     p.restore()
 
-            # border
-            p.setPen(QPen(QColor("#8a5fd5"), 1))
+            # border (white dashed over subtle dark contrast so it stays crisp on both dark & light themes)
             p.setBrush(Qt.NoBrush)
+            p.setPen(QPen(QColor(0, 0, 0, 170), 1, Qt.SolidLine))
+            p.drawRect(self.sel)
+            p.setPen(QPen(QColor("#ffffff"), 1, Qt.DashLine))
             p.drawRect(self.sel)
 
             # handles
             if self.state == "selected":
+                p.setPen(QPen(QColor(30, 30, 40, 220), 1))
                 p.setBrush(QBrush(QColor("#ffffff")))
                 for pt in self._handles().values():
                     p.drawRect(pt.x() - HANDLE // 2, pt.y() - HANDLE // 2, HANDLE, HANDLE)

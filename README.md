@@ -32,7 +32,7 @@ You do **not** need Python, Git, or any developer tools to use SnapShot.
 Get-FileHash .\SnapShot-Setup-1.0.0.exe -Algorithm SHA256
 ```
 
-- **Expected SHA-256 (`v1.0.0`)**: `CED54CFA6150D04A3099F3489FB23848749D47EA8299FD9EDAA4430ADFA3B6CF`
+- **Expected SHA-256 (`v1.0.0`)**: `8D3034122F5948E2EEEA3B581E9CC456623C3D87C3B4275F5EEB2873496DCF1D`
 - **Windows 11 `PrtScn` conflict**: If pressing `PrtScn` also launches the built-in Windows Snipping Tool, disable it at **Settings → Accessibility → Keyboard → "Use the Print screen button to open screen capturing"**.
 - **Windows SmartScreen**: This release is currently unsigned. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway** (after verifying the SHA-256 above).
 
