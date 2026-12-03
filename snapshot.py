@@ -309,10 +309,17 @@ class Overlay(QWidget):
         self.update()
 
     def _pick_color(self):
-        c = QColorDialog.getColor(self.color, self, "Pick color")
+        self.hide()  # avoid burying the native color dialog behind the topmost overlay
+        c = QColorDialog.getColor(self.color, None, "Pick color")
+        self.show()
+        self.activateWindow()
+        self.setFocus()
+        self.bar.raise_()
         if c.isValid():
             self.color = c
             self._refresh_color_btn()
+            if self.text_edit.isVisible():
+                self._style_text_edit()
 
     def _undo(self):
         if self.annots:
