@@ -2,7 +2,7 @@
 ; Build with: ISCC.exe installer\snapshot.iss
 
 #define MyAppName "SnapShot"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Snapzy"
 #define MyAppExeName "SnapShot.exe"
 ; Fixed AppId GUID — keep identical across all future versions so upgrades work seamlessly.

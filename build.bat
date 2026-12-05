@@ -77,7 +77,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-set "SETUP_EXE=installer\Output\SnapShot-Setup-1.0.0.exe"
+set "SETUP_EXE=installer\Output\SnapShot-Setup-1.0.1.exe"
 if not exist "%SETUP_EXE%" (
     echo.
     echo ERROR: Expected installer not found at "%SETUP_EXE%".

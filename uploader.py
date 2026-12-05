@@ -29,7 +29,7 @@ import threading
 import urllib.parse
 import uuid
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 DEFAULT_UPLOAD_URL = ""      # <- set this when your Laravel API is live
 DEFAULT_API_KEY = ""         # optional
 TIMEOUT = 30
