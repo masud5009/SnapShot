@@ -57,3 +57,17 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  ResultCode: Integer;
+begin
+  // Kill any running instance (e.g. sitting in the tray) so the Print Screen
+  // hook is released and files can be removed cleanly.
+  if CurUninstallStep = usUninstall then
+  begin
+    Exec(ExpandConstant('{cmd}'), '/C taskkill /F /T /IM {#MyAppExeName}', '',
+         SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  end;
+end;

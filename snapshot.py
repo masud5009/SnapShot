@@ -10,6 +10,7 @@ Usage:  Press PrtScn (or tray icon -> Capture), drag to select an area,
 import sys
 import math
 import datetime
+import os
 
 from PySide6.QtCore import (Qt, QRect, QPoint, QPointF, QSize, QTimer, Signal,
                             QObject, QStandardPaths, QDir, QLockFile, QUrl)
@@ -1109,6 +1110,17 @@ class App:
         self.up_bridge.failed.connect(self._upload_failed)
         self.listener = keyboard.Listener(on_press=self._on_key)
         self.listener.start()
+
+        # If this app was uninstalled while still running (Windows can delete
+        # a running exe's file), quit so the Print Screen hook is released
+        # and the app never reacts to keys after an uninstall.
+        self.uninstall_timer = QTimer(self.app)
+        self.uninstall_timer.timeout.connect(self._check_uninstalled)
+        self.uninstall_timer.start(30000)
+
+    def _check_uninstalled(self):
+        if getattr(sys, 'frozen', False) and not os.path.exists(sys.executable):
+            self.quit()
 
     def _on_key(self, key):
         if key == keyboard.Key.print_screen:
